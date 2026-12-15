@@ -1,0 +1,16 @@
+# Reportes forenses generados localmente (pueden contener datos sensibles del equipo)
+reports/*
+!reports/.gitkeep
+
+# Herramientas externas descargadas (Sysmon, Hayabusa, DeepBlueCLI, etc.)
+tools/
+
+# Artefactos y evidencia extraída
+*.apk
+*.evtx
+*.csv
+*.log
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
