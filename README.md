@@ -21,9 +21,12 @@ audit-arsenal/
 ├── windows/
 │   ├── audit-windows.ps1      <- Script de auditoría forense en Windows (solo lectura)
 │   └── GUIA_WINDOWS.md        <- Paso a paso + Sysmon + Hayabusa + Chainsaw + Autoruns
-└── android/
-    ├── audit-android.ps1      <- Script de auditoría por ADB USB o Wi-Fi (solo lectura)
-    └── GUIA_ANDROID.md        <- Paso a paso ADB + MVT + MobSF + extracción de APKs
+├── android/
+│   ├── audit-android.ps1      <- Script de auditoría por ADB USB o Wi-Fi (solo lectura)
+│   └── GUIA_ANDROID.md        <- Paso a paso ADB + MVT + MobSF + extracción de APKs
+└── network/
+    ├── audit-network.ps1      <- Script de auditoría Wi-Fi, vecinos LAN, ARP Spoofing y puertos
+    └── GUIA_NETWORK.md        <- Guía de interpretación (MITM, Perfil Público, Firewall)
 ```
 
 ---
@@ -77,6 +80,15 @@ powershell -ExecutionPolicy Bypass -File .\android\audit-android.ps1 -Target "19
 ```
 
 Para vincular por Wi-Fi, extraer APKs sospechosos o correr MVT/MobSF, sigue [android/GUIA_ANDROID.md](android/GUIA_ANDROID.md).
+
+### 3. Auditar la Red Wi-Fi Actual (Dispositivos, ARP Spoofing y Puertos Abiertos)
+Para ver qué dispositivos están conectados a tu mismo Wi-Fi, detectar posible **ARP Spoofing (MITM)** y revisar si tu PC expone puertos o carpetas compartidas:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\network\audit-network.ps1
+```
+
+Para interpretar alertas de red o protegerte en Wi-Fi públicos, sigue [network/GUIA_NETWORK.md](network/GUIA_NETWORK.md).
 
 ---
 

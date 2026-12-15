@@ -48,6 +48,11 @@ Desde la raíz del repositorio:
   powershell -ExecutionPolicy Bypass -File .\android\audit-android.ps1 -Target "IP:PUERTO"
   ```
 
+- **Red Wi-Fi / LAN:**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\network\audit-network.ps1
+  ```
+
 ### 4. Leer y analizar el reporte generado
 Abre el archivo más reciente creado en `reports/` (`reports/windows-audit-*.md` o `reports/android-audit-*.md`) y evalúa específicamente:
 
@@ -67,6 +72,12 @@ Abre el archivo más reciente creado en `reports/` (`reports/windows-audit-*.md`
    - `REQUEST_INSTALL_PACKAGES` y `SYSTEM_ALERT_WINDOW`: navegadores o mensajería con permiso de instalar APKs.
 3. **Aplicaciones fuera de Play Store (Sección 3.1):** Paquetes cuyo instalador **no** es `com.android.vending` (sideloaded o instalador desconocido).
 4. **Procesos activos y batería:** Procesos de usuario extraños o consumo anómalo.
+
+#### En Red Wi-Fi / LAN:
+1. **Cifrado y Perfil:** ¿El Wi-Fi usa `Open`/`WEP`? ¿Está el perfil de Windows en `Private` en una red compartida?
+2. **ARP Spoofing (MITM):** ¿Hay MACs duplicadas en la tabla ARP (ej. otra IP usando la MAC del Gateway)?
+3. **Dispositivos en la subred:** ¿Cuántos vecinos activos hay y aparecen equipos desconocidos?
+4. **Exposición local:** ¿El Firewall está apagado? ¿Hay puertos de riesgo (`445`, `3389`, `22`, `5985`) escuchando fuera de `127.0.0.1` o carpetas SMB compartidas?
 
 ### 5. Formato de respuesta al usuario
 Presenta el resultado en español de forma clara y accionable:
